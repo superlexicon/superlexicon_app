@@ -1,0 +1,18 @@
+# Dependencies and build results
+node_modules
+dist
+
+# Generated from client/public and the catalog (git-ignored: the submodules are never written)
+public
+.generated
+
+# Overlays for local testing (may contain manifests with SIM-BOT private keys)
+.local
+*.local
+
+# Tauri: Rust build results and generated capability schemas. The generated Xcode project
+# under src-tauri/gen/apple is kept, as the Tauri template prescribes.
+src-tauri/target
+src-tauri/gen/schemas
+
+.DS_Store

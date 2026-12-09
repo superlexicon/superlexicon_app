@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Capability for the store window: nothing is granted yet",
+  "windows": ["main"],
+  "permissions": []
+}
