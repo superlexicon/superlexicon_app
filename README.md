@@ -173,11 +173,14 @@ build with the public Subnet 1 (`SLX_BUILD_TYPE`, or `SLX_NETWORK`).
 | `src/host/` | Entry of the host document, and the "← Store" button |
 | `src/platform/tauri.ts` | The only file that talks to the native shell |
 | `src/ui/`, `src/types/` | Styles of the app, the bar above the store, the Settings screen; declarations for SDK names that the SDK's type file lacks |
-| `scripts/` | The build scripts and the checks, see "Build" |
+| `scripts/` | The build scripts and the checks, see "Build", and their tests (`*.test.mjs`) |
+| `src/**/*.test.ts` | The unit tests, each beside its module, see "Tests" |
+| `e2e/` | The end-to-end tests, with `playwright.config.ts` and `tsconfig.e2e.json`, see "Tests". `vitest.config.ts` is the config of the unit tests |
 | `src-tauri/` | The native shell: `tauri.conf.json`, the Rust code, the one capability, and `isolation/`, the page that alone talks to the shell |
 | `src-tauri/icons/` | The app's icons, made from `client/public/apple-touch-icon.png` by `npm run tauri -- icon <source png>`: the `icns` of macOS, the `ico` of Windows, and PNG files for Linux. The client's file is read, never changed |
 
-Generated, and not in git: `public/`, `.generated/`, `dist/`, `src-tauri/target/`.
+Generated, and not in git: `public/`, `.generated/`, `dist/`, `src-tauri/target/`,
+`test-results/` (the traces of the end-to-end runs that failed).
 
 ## Versions used on 2026-12-17
 
@@ -187,6 +190,7 @@ Generated, and not in git: `public/`, `.generated/`, `dist/`, `src-tauri/target/
 | Rust | 1.100.0, with its target for this Mac, `aarch64-apple-darwin` |
 | Tauri | CLI 2.13.0; `@tauri-apps/api` 2.13.0; `tauri` crate 2.13.0, the first version the shell's specification accepts (`TD-004_spec.md`) |
 | Vite, TypeScript, ESLint | 8.4.2, 6.0.3, 10.16.0 |
+| Vitest, Playwright | 5.1.2, 1.66.1, added on 2026-12-18 for the tests (D29). The browsers of Playwright: Chromium 161.0.8219.4, WebKit 2413 |
 
 ## Build
 
@@ -296,3 +300,48 @@ In the app, the store hands its report to the shell's `ping` command, which writ
 shell's log (see "The desktop app" for where). The page of an app cannot: the frame that
 forwards a call to the shell is replaced with the rest of the page when an app takes it over.
 That report is on the screen.
+
+## Tests
+
+Decided on 2026-12-18 (`TD-004_spec.md`, D29). Two parts, two scripts:
+
+```bash
+npm test           # the unit tests: the app's own code that needs no page
+npm run test:e2e   # the end-to-end tests: the web build in WebKit and in Chromium
+```
+
+**The unit tests** (Vitest). Each file sits beside its module, `src/**/*.test.ts`; the tests of
+the build scripts are `scripts/*.test.mjs`. They cover the routes of the URL contract, the rule
+for a link that leaves the app, the refusal of the LAN validators and of the address the SDK
+guesses on Windows, the reading of the catalog, the report of what the policy refused, the host
+documents the build makes, and what says whether a page is in the shell. They run in Node, in
+about three seconds. `npm run check` type-checks and lints them with the rest of `src/`.
+
+**The end-to-end tests** (Playwright), `e2e/*.spec.ts`. They build the app, serve the build as
+`npm run preview` serves it, and open it in WebKit and in Chromium, at 1280×800 and at 800×600.
+Each test waits until the page says that its checks are over, reads them as a person reads them
+from the page, and fails on the first line that says `FAILED`:
+
+| Test | What it holds |
+| :--- | :--- |
+| `store.spec.ts` | The store with `?diag`: every check passes, 22 cards, and the page is not wider than the window. And a real click on the storefront's link to GitHub: the notice comes, and no window opens |
+| `apps-walk.spec.ts` | The walk of the apps: 22 of 22 on screen, the policy out of their way, and the notice for a link that leaves the app on every page |
+| `settings.spec.ts` | The walk of Settings: three readings, and one build |
+| `app-page.spec.ts` | The page of an installed app: it takes over the page, and its checks pass |
+
+A run is twenty tests, in about three minutes.
+
+The end-to-end tests need three things that are not in the repository:
+
+1. **The local chain, with its data.** The build is made with the catalog and the deployments data
+   of that chain, and GET installs from its node. The tools of TD-001 and TD-002 make them
+   (`superlexicon_tools/superlexicon_app/`). The folder is looked for next to this repository;
+   `SLX_TOOLS_DIR` names it when it is elsewhere. Before any test runs, the suite asks the node
+   at `127.0.0.1:18545` whether it is up, and says how to start it when it is not.
+2. **The two browsers of Playwright.** They are downloaded once, into the cache folder of the
+   user (`~/Library/Caches/ms-playwright` on macOS; 913 MB on 2026-12-18): `npm run test:browsers`.
+3. **The network**, for the walk of Settings, which reads the block number of the public node.
+
+The server of the tests listens on port 4180, so that it does not stand in the way of the one on
+4173. `npm run test:e2e` type-checks the tests first (`tsconfig.e2e.json`). A run that fails
+leaves its traces in `test-results/`.

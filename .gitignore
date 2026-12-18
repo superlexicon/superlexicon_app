@@ -15,4 +15,8 @@ public
 src-tauri/target
 src-tauri/gen/schemas
 
+# The results of the end-to-end tests: traces of the runs that failed (TD-004_spec.md, D29)
+test-results
+playwright-report
+
 .DS_Store
