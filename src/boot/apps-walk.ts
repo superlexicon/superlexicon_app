@@ -10,7 +10,9 @@
  * of the shell, and on the page.
  *
  * The walk keeps its place in localStorage, because each page hands over to the next by
- * navigating, as a user does. It is gone when the walk is over.
+ * navigating, as a user does. It is gone when the walk is over. The place carries the name of the
+ * opening of the window that began the walk: a walk that was cut short leaves its place behind,
+ * and an app started again does not go on with it (F95 of TD-004_spec.md).
  */
 
 import type { CatalogApp, CatalogManifest } from '../core/catalog';
@@ -21,6 +23,12 @@ import { outsideLinkNotice } from './outside-links';
 
 /** Key of the walk's place, between the pages. */
 const WALK_KEY = 'slx-app.apps-walk';
+
+/**
+ * Key of the name of the opening of the window that began the walk, in sessionStorage: kept from
+ * page to page of one opening of the window, and gone when the window is opened again.
+ */
+const RUN_KEY = 'slx-app.apps-walk-run';
 
 /** A page hands over to the next within seconds. A walk whose last page is older was left: the app starts over. */
 const HANDOVER_MS = 90_000;
@@ -48,6 +56,8 @@ interface Walk {
   startedAt: number;
   /** When its last page handed over. */
   lastAt: number;
+  /** The name of the opening of the window that began the walk (RUN_KEY). */
+  run: string;
   /** The app the store is to open next: its place among the apps of the catalog. */
   next: number;
   /** What the policy refused on the pages of the store, counted. */
@@ -55,17 +65,40 @@ interface Walk {
   sightings: Sighting[];
 }
 
+/**
+ * Whether a place that was kept is that of a walk to go on with: of this opening of the window
+ * (the name it finds in sessionStorage), and handed over a moment ago.
+ */
+export function placeGoesOn(kept: unknown, run: string | null, now: number): kept is Walk {
+  if (!kept || typeof kept !== 'object') return false;
+  const walk = kept as Partial<Walk>;
+  if (typeof walk.next !== 'number' || !Array.isArray(walk.sightings)) return false;
+  if (typeof walk.lastAt !== 'number' || now - walk.lastAt > HANDOVER_MS) return false;
+  return run !== null && walk.run === run;
+}
+
 function readWalk(): Walk | null {
   try {
-    const stored: unknown = JSON.parse(localStorage.getItem(WALK_KEY) ?? 'null');
-    if (!stored || typeof stored !== 'object') return null;
-    const walk = stored as Walk;
-    if (typeof walk.next !== 'number' || !Array.isArray(walk.sightings)) return null;
-    if (Date.now() - walk.lastAt > HANDOVER_MS) return null;
-    return walk;
+    const kept: unknown = JSON.parse(localStorage.getItem(WALK_KEY) ?? 'null');
+    return placeGoesOn(kept, sessionStorage.getItem(RUN_KEY), Date.now()) ? kept : null;
   } catch {
     return null;
   }
+}
+
+/**
+ * A name for the opening of the window that begins a walk. Without sessionStorage the name is
+ * not kept: then the place is never read as a walk in progress, and the walk stops after its
+ * first page.
+ */
+function nameOfThisOpening(): string {
+  const run = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  try {
+    sessionStorage.setItem(RUN_KEY, run);
+  } catch {
+    /* the walk stops after its first page */
+  }
+  return run;
 }
 
 function writeWalk(walk: Walk): void {
@@ -226,7 +259,7 @@ export async function storeStepOfTheWalk(options: WalkStepOptions): Promise<'wen
   }
   if (!walk) {
     if (!requested) return 'none';
-    walk = { startedAt: Date.now(), lastAt: Date.now(), next: 0, storeRefusals: 0, sightings: [] };
+    walk = { startedAt: Date.now(), lastAt: Date.now(), run: nameOfThisOpening(), next: 0, storeRefusals: 0, sightings: [] };
     writeWalk(walk);
   }
   // What the policy refused on this page of the store: noted before its checks ran, when they did.

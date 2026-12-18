@@ -10,7 +10,7 @@ Tasks and their specifications: `superlexicon_docs/tasks/superlexicon_app/`, out
 repository. Its `to_do.md` lists the tasks; the `TD-…_spec.md` files that comments name here are
 in its `to_do/` folder.
 
-## State (2026-12-17)
+## State (2026-12-18)
 
 The store works on the desktop build for macOS and in a desktop browser. It is the client's own
 storefront (`client/src/embedded-app-directory.js`), unchanged, since 2026-12-17 (D24 of
@@ -38,6 +38,14 @@ store (`src/store/`), made on 2026-12-16 for a phone, stay in the tree and are n
 - The shell keeps the window from going outside the app. A link that leads out of it, as GitHub
   in the wallet header or in the storefront, is answered with a notice from the app's own code:
   "This app does not open addresses outside it.", with the address (`src/boot/outside-links.ts`).
+
+On 2026-12-18, in the evening, the two submodules moved to the commits of that day (F57 of
+`TD-002_spec.md`), and the app ran again on a chain built from genesis with the new node and the new
+contracts: the same results, and one finding, F93 of `TD-004_spec.md`. The pages of the apps come on
+screen slower in the window than the day before (a median of 108 ms then, 644 to 871 ms now), and not
+in a browser. The cause is not found; nothing fails with it. A second finding of that evening,
+F95, is fixed the same day: a walk of the diagnostics that was cut short was gone on with by the
+next start of the app within 90 seconds, in a normal build too. It is not any more.
 
 The checks and what they showed are in `TD-003_check_list.md` and `TD-004_check_list.md`. The
 questions of 2026-12-17 are all settled (D24 to D28 of the task files); what is open belongs to
@@ -294,7 +302,9 @@ of them sends a transaction. The two that change something press GET and UPDATE,
 - The walk of the apps (`?diag=apps` in a browser, or `SLX_DIAGNOSTICS=apps`;
   `src/boot/apps-walk.ts`): the store presses GET, then OPEN, on each app of the catalog; the
   page of each app reads what is on screen and what the policy refused, then presses "← Store".
-  The last page of the store reports one line per app (AC3 and AC8).
+  The last page of the store reports one line per app (AC3 and AC8). A walk keeps its place from
+  page to page of one opening of the window. When the app is started again, a walk that was cut
+  short is not gone on with.
 
 In the app, the store hands its report to the shell's `ping` command, which writes it to the
 shell's log (see "The desktop app" for where). The page of an app cannot: the frame that
@@ -314,8 +324,9 @@ npm run test:e2e   # the end-to-end tests: the web build in WebKit and in Chromi
 the build scripts are `scripts/*.test.mjs`. They cover the routes of the URL contract, the rule
 for a link that leaves the app, the refusal of the LAN validators and of the address the SDK
 guesses on Windows, the reading of the catalog, the report of what the policy refused, the host
-documents the build makes, and what says whether a page is in the shell. They run in Node, in
-about three seconds. `npm run check` type-checks and lints them with the rest of `src/`.
+documents the build makes, the place of the walk of the apps, and what says whether a page is in
+the shell. They run in Node, in about three seconds. `npm run check` type-checks and lints them
+with the rest of `src/`.
 
 **The end-to-end tests** (Playwright), `e2e/*.spec.ts`. They build the app, serve the build as
 `npm run preview` serves it, and open it in WebKit and in Chromium, at 1280×800 and at 800×600.
