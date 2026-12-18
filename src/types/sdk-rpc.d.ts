@@ -1,7 +1,8 @@
 /**
  * Names of the SDK's rpc module that its index.d.ts does not declare.
- * Checked against lexicon-client-web b5f3035 (lexicon-js-sdk 9a21c02), and again at 7af89f3
- * (lexicon-js-sdk 616b1d5), where the app points since 2026-12-16.
+ * Checked against lexicon-client-web b5f3035 (lexicon-js-sdk 9a21c02), again at 7af89f3
+ * (lexicon-js-sdk 616b1d5), and again at 0ef0470 (lexicon-js-sdk e6ab97b), where the app points
+ * since 2026-12-18. The module is the same at the last two.
  */
 declare module '@superlexicon/sdk/rpc' {
   /** A custom subnet as `SlxSubnetManager` stores it in the browser. */

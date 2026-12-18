@@ -165,7 +165,7 @@ build with the public Subnet 1 (`SLX_BUILD_TYPE`, or `SLX_NETWORK`).
 
 | Path | What it is |
 | :--- | :--- |
-| `client/` | Git submodule `lexicon-client-web`, pinned at `7af89f3`. It contains a second submodule, `client/packages/sdk` (`lexicon-js-sdk`, `616b1d5`). Both are read only: the build copies from them and never writes to them, and `npm run build` refuses to run when one is missing or has local changes |
+| `client/` | Git submodule `lexicon-client-web`, pinned at `0ef0470`. It contains a second submodule, `client/packages/sdk` (`lexicon-js-sdk`, `e6ab97b`). Both are read only: the build copies from them and never writes to them, and `npm run build` refuses to run when one is missing or has local changes |
 | `index.html`, `app.html` | The store document, and the host document that a verified app takes over |
 | `src/boot/` | Start-up of both documents: the refusal of the LAN validators, the network profile, the routes, the notice for a link that leaves the app, the checks, and the walks that a diagnostics build makes |
 | `src/core/` | Adapters over the SDK: the bundled catalog, the routes, what Settings shows |
