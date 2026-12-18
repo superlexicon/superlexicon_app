@@ -4,10 +4,6 @@ The SuperLexicon App Store as a desktop app for macOS, Linux and Windows: the we
 client and of its SDK, in a Tauri 2 shell. It runs on macOS. It is written to build from the same
 source on Linux and on Windows, where it has not run yet.
 
-Tasks and their specifications: `superlexicon_docs/tasks/superlexicon_app/`, outside this
-repository. Its `to_do.md` lists the tasks; the `TD-…_spec.md` files that comments name here are
-in its `to_do/` folder.
-
 ## What the app does
 
 The app opens in a window, directly to the store. The store is the client's own storefront
@@ -35,10 +31,9 @@ screen.
   in the wallet header or in the storefront, is answered with a notice from the app's own code:
   "This app does not open addresses outside it.", with the address (`src/boot/outside-links.ts`).
 
-The store runs on the desktop build for macOS and in a desktop browser. The checks and what they
-showed are in `TD-003_check_list.md` and `TD-004_check_list.md`. What is not built yet: Linux and
-Windows, on each system or on GitHub Actions (`TD-005_spec.md`), when you want installers for the
-three systems.
+The store runs on the desktop build for macOS and in a desktop browser. What is not built yet:
+Linux and Windows, on each system or on GitHub Actions, when installers for the three systems are
+wanted.
 
 ## How the app is made
 
@@ -104,7 +99,7 @@ when GET fails before any app is installed.
 
 The shell puts a policy on every document it serves (`app.security.csp` in
 `src-tauri/tauri.conf.json`): program code comes from the app only, as far as a policy can tell,
-and connections are left open. It is decided in `TD-004_spec.md` (D18).
+and connections are left open.
 
 | Part | What it says |
 | :--- | :--- |
@@ -126,8 +121,8 @@ What it does, and does not, stop:
 - It stops a page from loading a script from an outside address, by a script tag or an `import`.
 - It does not stop code that already runs in the app, a store app for instance, from fetching
   code from a server and running it from a `blob:`: connections are open, and the app's own way
-  of running store apps is that one. Limiting that is the other option of D18, the list of
-  allowed addresses, which the first release does not take.
+  of running store apps is that one. Limiting that would take a list of
+  allowed addresses, which the first release does not have.
 - Which pages the window may show is decided by the shell, not by the policy: it denies every
   address outside the app, in the top page and in a frame.
 
@@ -183,9 +178,9 @@ Generated, and not in git: `public/`, `.generated/`, `dist/`, `src-tauri/target/
 | :--- | :--- |
 | Node.js | 26.13.1 with npm 11.20.0. Vite 8 needs Node 20.19 or 22.12 and later |
 | Rust | 1.100.0, with its target for this Mac, `aarch64-apple-darwin` |
-| Tauri | CLI 2.13.0; `@tauri-apps/api` 2.13.0; `tauri` crate 2.13.0, the first version the shell's specification accepts (`TD-004_spec.md`) |
+| Tauri | CLI 2.13.0; `@tauri-apps/api` 2.13.0; `tauri` crate 2.13.0, the first version with the fix of the origin-confusion advisory |
 | Vite, TypeScript, ESLint | 8.4.2, 6.0.3, 10.16.0 |
-| Vitest, Playwright | 5.1.2, 1.66.1 (D29). The browsers of Playwright: Chromium 161.0.8219.4, WebKit 2413 |
+| Vitest, Playwright | 5.1.2, 1.66.1. The browsers of Playwright: Chromium 161.0.8219.4, WebKit 2413 |
 
 ## Build
 
@@ -196,20 +191,20 @@ npm run build     # -> dist/: the app's documents and the client's public files
 npm run preview   # http://127.0.0.1:4173 : the built app, for a desktop browser
 ```
 
-`npm run check` also reads the shell against the table of the native capability boundary of
-`TD-004_spec.md` (`scripts/check-shell.mjs`): one capability with no permission, the isolation
-pattern, no asset protocol, the policy as decided, the window and its smallest size, the
-identifier, the navigation denied, the two addresses of Windows, the loopback only for development, and no bundle section for iOS.
+`npm run check` also reads the shell, in `scripts/check-shell.mjs`: one capability with no
+permission, the isolation pattern, no asset protocol, the policy as decided, the window and its
+smallest size, the identifier, the navigation denied, the two addresses of Windows, the loopback
+only for development, and no bundle section for iOS.
 
 `npm run build` runs five steps: it checks the submodules, copies the client's `public/` into
 `public/`, writes one host stub per verified app from the catalog, runs Vite, and moves the
 generated documents to the root of `dist/`.
 
-For the chain that `hps.sh` prepares, the build takes that chain's data from the tools folder
-(`superlexicon_tools/superlexicon_app/`):
+To build against the data of a local chain, name its catalog and its deployments file (see
+"Variables of the web build"):
 
 ```bash
-SLX_LOCAL_OVERLAY=hps_app_bundles SLX_LOCAL_DEPLOYMENTS=local-deployments.json npm run build
+SLX_LOCAL_OVERLAY=<a folder with manifest.json and *.html.gz> SLX_LOCAL_DEPLOYMENTS=<a deployments file> npm run build
 ```
 
 The development and preview servers of Vite deliver a bundle file as stored bytes. Their
@@ -245,9 +240,11 @@ folders. On Linux the log is in `~/.cache/com.superlexicon.desktop/`, and on Win
 `%LOCALAPPDATA%\com.superlexicon.desktop\` (read in the source of the shell's library; seen on
 neither system).
 
-On Linux and on Windows the commands are the same, on that system. What each needs to build is
-in `TD-003_spec.md`, "Linux and Windows". `npm run tauri -- dev` opens the shell with the page
-loaded from the dev server of Vite, for iteration on a trusted network only.
+On Linux and on Windows the commands are the same, on that system. The window is WKWebView on
+macOS, WebKitGTK on Linux and WebView2 on Windows. To build, Linux needs the WebKitGTK 4.1
+development package and the libraries the documentation of Tauri lists; Windows needs Microsoft
+C++ Build Tools and WebView2, which is in Windows 11. `npm run tauri -- dev` opens the shell with
+the page loaded from the dev server of Vite, for iteration on a trusted network only.
 
 ## Variables of the web build
 
@@ -259,7 +256,7 @@ They are set at build time, and nothing else from the environment reaches the co
 | `SLX_NETWORK` | `local` or `public`: the network the app starts with, before the default of the build type. A choice made in Settings comes before both | by build type |
 | `SLX_LOCAL_HOST` | Address of the local node. The app and the chain run on the same computer, so it is the loopback | `127.0.0.1` |
 | `SLX_LOCAL_OVERLAY` | A folder with a `manifest.json` and `*.html.gz` that replace the bundled app bundles | not set |
-| `SLX_LOCAL_DEPLOYMENTS` | The deployments data of the local chain (`local-deployments.json` of `hps.sh init-app-store`), which the local profile reads. Without it the committed data of the client is copied there | not set |
+| `SLX_LOCAL_DEPLOYMENTS` | The deployments data of a local chain, its addresses and its code hashes, which the local profile reads. Without it the committed data of the client is copied there | not set |
 | `SLX_DIAGNOSTICS` | `1`: the checks run at every start and stay on the store's page. `open`: the store presses GET on an app, opens it, and the page of the app checks itself. `settings`: the store presses its link to Settings, and the screen checks itself. `apps`: the app walks its apps, see "The checks" | not set |
 
 ## The checks
@@ -268,11 +265,9 @@ With `?diag` in the address of a page, or built with `SLX_DIAGNOSTICS`, a page r
 and shows each answer as soon as it is in. They read and write only the app's own storage; none
 of them sends a transaction. The two that change something press GET and UPDATE, as a user does.
 
-- In the store: the checks of spike S2 (`TD-003_spec.md`), and those of the store: the list of
-  the catalog (AC1), GET (AC2), UPDATE (AC5), the cache with the node stopped (AC4), the start of
-  the page held up by the SDK or not (F16), the rule for the address the SDK guesses on Windows,
-  the navigation denied by the shell (AC8), and the content security policy in force, as decided
-  (AC8).
+- In the store: the list of the catalog, GET, UPDATE, the cache with the node stopped, the start
+  of the page held up by the SDK or not, the rule for the address the SDK guesses on Windows,
+  the navigation denied by the shell, and the content security policy in force.
 - A link that leaves the app: check `18-links` clicks one, to an address that does not exist,
   and reads the notice. On the page of an app it is `H5-links`, and the walk of the apps reads
   the notice on every page of an app.
@@ -283,16 +278,16 @@ of them sends a transaction. The two that change something press GET and UPDATE,
   reachable, and whether the policy refused anything on the page.
 - On the Settings screen (`/settings?diag` in a browser, or `SLX_DIAGNOSTICS=settings`): the walk
   of the screen (`src/boot/settings-walk.ts`). The screen reads the network it is on, presses
-  the other one, reads it there, presses the first one back, and reads it a third time (AC7).
+  the other one, reads it there, presses the first one back, and reads it a third time.
   Its report names the three readings and says whether the switch needed a build. The walk
   leaves the choice of network as it found it.
 - The walk of the apps (`?diag=apps` in a browser, or `SLX_DIAGNOSTICS=apps`;
   `src/boot/apps-walk.ts`): the store presses GET, then OPEN, on each app of the catalog; the
   page of each app reads what is on screen and what the policy refused, then presses "← Store".
-  The last page of the store reports one line per app (AC3 and AC8). A walk keeps its place from
+  The last page of the store reports one line per app. A walk keeps its place from
   page to page of one opening of the window. When the app is started again, a walk that was cut
   short is not gone on with. Its times are those of a window in front: when another window covers
-  the app, the pages come on screen later (F93 of `TD-004_spec.md`).
+  the app, the pages come on screen later.
 
 In the app, the store hands its report to the shell's `ping` command, which writes it to the
 shell's log (see "The desktop app" for where). The page of an app cannot: the frame that
@@ -301,7 +296,7 @@ That report is on the screen.
 
 ## Tests
 
-Two parts, two scripts (`TD-004_spec.md`, D29):
+Two parts, two scripts:
 
 ```bash
 npm test           # the unit tests: the app's own code that needs no page
@@ -332,11 +327,11 @@ A run is twenty tests, in about three minutes.
 
 The end-to-end tests need three things that are not in the repository:
 
-1. **The local chain, with its data.** The build is made with the catalog and the deployments data
-   of that chain, and GET installs from its node. The tools of TD-001 and TD-002 make them
-   (`superlexicon_tools/superlexicon_app/`). The folder is looked for next to this repository;
+1. **A local chain, with its data.** A catalog of app bundles, a deployments file, and a node at
+   `127.0.0.1:18545` that holds the store: the build is made with that catalog and that data, and
+   GET installs from that node. The folder that holds them is looked for next to this repository;
    `SLX_TOOLS_DIR` names it when it is elsewhere. Before any test runs, the suite asks the node
-   at `127.0.0.1:18545` whether it is up, and says how to start it when it is not.
+   whether it is up, and says what to do when it is not.
 2. **The two browsers of Playwright.** They are downloaded once, into the cache folder of the
    user (`~/Library/Caches/ms-playwright` on macOS; about 900 MB): `npm run test:browsers`.
 3. **The network**, for the walk of Settings, which reads the block number of the public node.
