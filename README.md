@@ -1,33 +1,29 @@
 # SuperLexicon app
 
 The SuperLexicon App Store as a desktop app for macOS, Linux and Windows: the web build of the
-client and of its SDK, in a Tauri 2 shell. Seen on macOS; on Linux and on Windows it is written
-to build from the same source, and has not run yet.
-
-The project was `superlexicon_mobile_spa`, an iOS app, until 2026-12-17.
+client and of its SDK, in a Tauri 2 shell. It runs on macOS. It is written to build from the same
+source on Linux and on Windows, where it has not run yet.
 
 Tasks and their specifications: `superlexicon_docs/tasks/superlexicon_app/`, outside this
 repository. Its `to_do.md` lists the tasks; the `TD-…_spec.md` files that comments name here are
 in its `to_do/` folder.
 
-## State (2026-12-18)
+## What the app does
 
-The store works on the desktop build for macOS and in a desktop browser. It is the client's own
-storefront (`client/src/embedded-app-directory.js`), unchanged, since 2026-12-17 (D24 of
-`TD-004_spec.md`): a sidebar and a grid, made for a desktop screen. The app's own screens of the
-store (`src/store/`), made on 2026-12-16 for a phone, stay in the tree and are not in the window:
+The app opens in a window, directly to the store. The store is the client's own storefront
+(`client/src/embedded-app-directory.js`), unchanged: a sidebar and a grid, made for a desktop
+screen.
 
-- The app opens in a window, directly to the store, which lists the 22 apps of the catalog at
-  once, one card each, by category. A click on a card opens the app. A thin bar of the app's own,
-  above the storefront, leads to Settings.
+- The store lists the 22 apps of the catalog at once, one card each, by category. A click on a
+  card opens the app. A thin bar of the app's own, above the storefront, leads to Settings.
 - GET installs an app: its bundle comes from the node's `0x0101` store, is checked against the
   catalog, and is cached in IndexedDB. OPEN starts the app. "← Store" is on every app's page.
 - With the node unreachable, an installed app opens from the local cache, and its card keeps
   OPEN. GET does not install; on a fresh install the storefront says nothing then, as it does
   on the website, and once an app is installed its dock says "⚠ …".
 - The LAN validators that the SDK names on its own (`192.168.50.x`), and the address it guesses
-  on Windows, are refused by the app at the socket. Left to the SDK, its first call to one of
-  them held up every start of a page for 42 seconds on this network.
+  on Windows, are refused by the app at the socket, so that no start of a page waits for an
+  address that does not answer.
 - Settings (`/settings`) shows the network, its node address, the block height and the address of
   the AppStore; it switches between the local testnet and the public Subnet 1 with no new build,
   and it clears the cache of app bundles.
@@ -39,22 +35,10 @@ store (`src/store/`), made on 2026-12-16 for a phone, stay in the tree and are n
   in the wallet header or in the storefront, is answered with a notice from the app's own code:
   "This app does not open addresses outside it.", with the address (`src/boot/outside-links.ts`).
 
-On 2026-12-18 the two submodules moved twice: in the evening to the commits of that day (F57 of
-`TD-002_spec.md`), with the app run again on a chain built from genesis with the new node and the new
-contracts, and at night to their last commits (F58), with the local chain brought up to date by one
-new release of the Vault. The results are those of the day before. Two findings of that day are
-written down in `TD-004_spec.md`. F93: in the seven walks of the evening the pages of the apps took
-six to nine times longer to come on screen in the window (a median of 644 to 938 ms, against 108 ms
-the day before and 106 to 110 ms at night). The window of the app was covered by another window in
-those walks, as the log of the system says at every page, and the same walk is quick when the
-window is in front, at the same pins. F95 is fixed: a walk of the diagnostics that was cut short
-was gone on with by the next start of the app within 90 seconds, in a normal build too. It is not
-any more.
-
-The checks and what they showed are in `TD-003_check_list.md` and `TD-004_check_list.md`. The
-questions of 2026-12-17 are all settled (D24 to D28 of the task files); what is open belongs to
-the later steps of `TD-004_spec.md`. Linux and Windows are built later, on each system, or on
-GitHub Actions (`TD-005_spec.md`), when you want installers for the three systems.
+The store runs on the desktop build for macOS and in a desktop browser. The checks and what they
+showed are in `TD-003_check_list.md` and `TD-004_check_list.md`. What is not built yet: Linux and
+Windows, on each system or on GitHub Actions (`TD-005_spec.md`), when you want installers for the
+three systems.
 
 ## How the app is made
 
@@ -95,8 +79,8 @@ app. It uses nothing of the shell.
 
 ## The store
 
-The store is the client's own storefront, `client/src/embedded-app-directory.js`, unchanged
-(D24). The store document mounts it where the root page of the client mounts it, on the SDK. No
+The store is the client's own storefront, `client/src/embedded-app-directory.js`, unchanged.
+The store document mounts it where the root page of the client mounts it, on the SDK. No
 action of the store sends a transaction: each is a read on the node, or a write on the computer.
 
 What the app adds is thin:
@@ -111,11 +95,10 @@ For the checks and the walk, a card is read through the names the client's code 
 is `button.slx-pill-get[data-ed-install=<slug>]`, OPEN is `a.slx-pill-open`, and beside UPDATE
 the way to the version installed is `a.slx-subact-btn`.
 
-The app's own screens of the store (`src/store/`, `src/ui/tabbar.ts`, `src/ui/store.css`) were
-made on 2026-12-16 for a phone, in plain TypeScript with no library. They are mounted nowhere,
-and stay for a layout of them in a desktop window, if that is wanted. What they add is not in
-the window for now: a screen of details for an app, Remove in two clicks, and a message when
-GET fails before any app is installed.
+The app's own screens of the store (`src/store/`, `src/ui/tabbar.ts`, `src/ui/store.css`) are
+made for a phone, in plain TypeScript with no library. They are mounted nowhere. What they have
+that the window has not: a screen of details for an app, Remove in two clicks, and a message
+when GET fails before any app is installed.
 
 ## The content security policy
 
@@ -144,7 +127,7 @@ What it does, and does not, stop:
 - It does not stop code that already runs in the app, a store app for instance, from fetching
   code from a server and running it from a `blob:`: connections are open, and the app's own way
   of running store apps is that one. Limiting that is the other option of D18, the list of
-  allowed addresses, which was not taken for the first release.
+  allowed addresses, which the first release does not take.
 - Which pages the window may show is decided by the shell, not by the policy: it denies every
   address outside the app, in the top page and in a frame.
 
@@ -152,7 +135,7 @@ The pages of the app carry no inline script or style in their files, and `npm ru
 a hash from one in `style-src` would make the browser drop `'unsafe-inline'` there, and the styles
 that the SDK puts on a page would be refused. The library must be left to add to the policy where
 it must (the address of its isolation frame, and the nonce of that frame's script): told not to,
-it left that frame mute, and no call reached the shell.
+it leaves that frame mute, and no call reaches the shell.
 
 The preview server writes the same policy, read from that one file, into a `<meta>` tag of each
 document it serves. A desktop browser then checks the app against what the shell enforces.
@@ -181,7 +164,7 @@ build with the public Subnet 1 (`SLX_BUILD_TYPE`, or `SLX_NETWORK`).
 | `index.html`, `app.html` | The store document, and the host document that a verified app takes over |
 | `src/boot/` | Start-up of both documents: the refusal of the LAN validators, the network profile, the routes, the notice for a link that leaves the app, the checks, and the walks that a diagnostics build makes |
 | `src/core/` | Adapters over the SDK: the bundled catalog, the routes, what Settings shows |
-| `src/store/` | The app's own screens of the store, made for a phone. Mounted nowhere since 2026-12-17 |
+| `src/store/` | The app's own screens of the store, made for a phone. Mounted nowhere |
 | `src/host/` | Entry of the host document, and the "← Store" button |
 | `src/platform/tauri.ts` | The only file that talks to the native shell |
 | `src/ui/`, `src/types/` | Styles of the app, the bar above the store, the Settings screen; declarations for SDK names that the SDK's type file lacks |
@@ -194,7 +177,7 @@ build with the public Subnet 1 (`SLX_BUILD_TYPE`, or `SLX_NETWORK`).
 Generated, and not in git: `public/`, `.generated/`, `dist/`, `src-tauri/target/`,
 `test-results/` (the traces of the end-to-end runs that failed).
 
-## Versions used on 2026-12-17
+## Versions
 
 | | |
 | :--- | :--- |
@@ -202,7 +185,7 @@ Generated, and not in git: `public/`, `.generated/`, `dist/`, `src-tauri/target/
 | Rust | 1.100.0, with its target for this Mac, `aarch64-apple-darwin` |
 | Tauri | CLI 2.13.0; `@tauri-apps/api` 2.13.0; `tauri` crate 2.13.0, the first version the shell's specification accepts (`TD-004_spec.md`) |
 | Vite, TypeScript, ESLint | 8.4.2, 6.0.3, 10.16.0 |
-| Vitest, Playwright | 5.1.2, 1.66.1, added on 2026-12-18 for the tests (D29). The browsers of Playwright: Chromium 161.0.8219.4, WebKit 2413 |
+| Vitest, Playwright | 5.1.2, 1.66.1 (D29). The browsers of Playwright: Chromium 161.0.8219.4, WebKit 2413 |
 
 ## Build
 
@@ -247,8 +230,8 @@ osascript -e 'quit app "SuperLexicon"'
 
 The first build compiles the shell for minutes; a build after it embeds the web build again.
 Without `--bundles app` a `.dmg` is made too. Without `--debug` the build is a release build, in
-`src-tauri/target/release/bundle/`, not signed and not notarized (3 min 15 s and 12 MB on
-2026-12-17). Its web build is to be made with `SLX_BUILD_TYPE=release` first, which makes the app
+`src-tauri/target/release/bundle/`, not signed and not notarized (about 3 min and 12 MB on this
+Mac). Its web build is to be made with `SLX_BUILD_TYPE=release` first, which makes the app
 start with the public Subnet 1: nothing sets that by itself.
 
 On this Mac the Tauri CLI stops for Homebrew unless `HOMEBREW_NO_AUTO_UPDATE=1` is set. A debug
@@ -318,7 +301,7 @@ That report is on the screen.
 
 ## Tests
 
-Decided on 2026-12-18 (`TD-004_spec.md`, D29). Two parts, two scripts:
+Two parts, two scripts (`TD-004_spec.md`, D29):
 
 ```bash
 npm test           # the unit tests: the app's own code that needs no page
@@ -355,7 +338,7 @@ The end-to-end tests need three things that are not in the repository:
    `SLX_TOOLS_DIR` names it when it is elsewhere. Before any test runs, the suite asks the node
    at `127.0.0.1:18545` whether it is up, and says how to start it when it is not.
 2. **The two browsers of Playwright.** They are downloaded once, into the cache folder of the
-   user (`~/Library/Caches/ms-playwright` on macOS; 913 MB on 2026-12-18): `npm run test:browsers`.
+   user (`~/Library/Caches/ms-playwright` on macOS; about 900 MB): `npm run test:browsers`.
 3. **The network**, for the walk of Settings, which reads the block number of the public node.
 
 The server of the tests listens on port 4180, so that it does not stand in the way of the one on
