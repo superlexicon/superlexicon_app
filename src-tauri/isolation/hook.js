@@ -1,4 +1,4 @@
-// The gate between the store window and the native shell (development plan §3.7).
+// The gate between the store window and the native shell (TD-004_spec.md).
 //
 // The shell loads this page in a sandboxed frame, apart from the store window. A call that the
 // store window makes to the shell reaches the shell only through the hook below, so this is

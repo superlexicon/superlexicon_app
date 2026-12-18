@@ -1,5 +1,7 @@
-/* Styles of the scaffold's placeholder pages. The store's own screens (development plan M5)
-   bring their own; the SDK injects the styles of its header itself. */
+/* Styles shared by every document of the app. The client's storefront injects its own
+   (client/src/embedded-app-directory.js), the bar of the app's own brings its (app-bar.css), the
+   Settings screen brings its (settings.css), and the SDK injects the styles of its header
+   itself. The app's own screens of the store, mounted nowhere, keep theirs (store.css). */
 
 :root {
   color-scheme: light dark;
@@ -11,6 +13,13 @@ body {
   margin: 0;
   background: #0b1220;
   color: #e6edf7;
+}
+
+/* The documents set viewport-fit=cover, for a screen with a status bar (zero on a desktop):
+   the SDK wallet header, which sticks to the top, keeps its rows below the bar. It measures its
+   own height for what follows it, this padding included. */
+header.slx-unified-header {
+  padding-top: env(safe-area-inset-top);
 }
 
 main {
@@ -87,7 +96,7 @@ pre.diagnostics {
   word-break: break-word;
 }
 
-/* On a phone the whole report should fit on one screen. */
+/* On a small screen the whole report should fit on one screen. */
 @media (max-width: 480px) {
   pre.diagnostics {
     font-size: 11px;
@@ -103,4 +112,33 @@ pre.diagnostics {
   padding: 32px 20px;
   font-size: 17px;
   line-height: 1.5;
+}
+
+/* A page the address asks for and this app does not have (src/core/routes.ts): one card, with the
+   way back. */
+
+.notice {
+  margin-top: 16px;
+  padding: 28px 20px;
+  border: 1px solid #1f2c40;
+  border-radius: 12px;
+  background: #111a2b;
+}
+
+.notice h2 {
+  margin: 0 0 8px;
+  color: #e6edf7;
+}
+
+.notice p {
+  margin: 0 0 14px;
+  color: #9fb3c8;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.notice a {
+  color: #7cc4ff;
+  font-weight: 600;
+  text-decoration: none;
 }

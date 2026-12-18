@@ -10,7 +10,14 @@
  *   SLX_LOCAL_OVERLAY  optional path (absolute, or relative to the app) of a folder holding
  *                      app bundles to use instead: its manifest.json and *.html.gz are
  *                      copied over public/app-bundles. For a chain built by hand and for the
- *                      update test (dev_tools.md §9.2).
+ *                      update test (TD-002_spec.md).
+ *   SLX_LOCAL_DEPLOYMENTS
+ *                      optional path (absolute, or relative to the app) of the deployments data
+ *                      of the chain for the app: what `hps.sh init-app-store` writes
+ *                      (TD-002_spec.md). It is copied to public/contracts/local-deployments.json,
+ *                      which the local network profile of the app names as its deployments data
+ *                      (TD-004_spec.md, D12). When it is not set, that file is a copy of the
+ *                      committed data of the client, so the profile always finds a file.
  */
 
 import fs from 'node:fs';
@@ -59,6 +66,30 @@ if (overlay) {
   overlayNote = `; ${copied} files of the overlay ${dir} over app-bundles`;
 }
 
+// The deployments data of the local network profile (src/boot/network-profile.ts).
+const givenDeployments = process.env.SLX_LOCAL_DEPLOYMENTS || '';
+const deploymentsSource = givenDeployments
+  ? path.resolve(ROOT, givenDeployments)
+  : path.join(CLIENT_PUBLIC, 'contracts', 'subnet1-deployments.json');
+if (!fs.existsSync(deploymentsSource)) {
+  throw new Error(
+    givenDeployments
+      ? `SLX_LOCAL_DEPLOYMENTS points at ${deploymentsSource}, which is not there`
+      : `client/public/contracts/subnet1-deployments.json is missing in ${ROOT}/client`,
+  );
+}
+let deployments;
+try {
+  deployments = JSON.parse(fs.readFileSync(deploymentsSource, 'utf8'));
+} catch {
+  throw new Error(`${deploymentsSource} is not JSON`);
+}
+if (!deployments || typeof deployments !== 'object' || !/^0x[0-9a-fA-F]{40}$/.test(String(deployments.appStore || ''))) {
+  throw new Error(`${deploymentsSource} is not deployments data: it names no AppStore address`);
+}
+fs.copyFileSync(deploymentsSource, path.join(PUBLIC, 'contracts', 'local-deployments.json'));
+const deploymentsNote = `; local-deployments.json is ${givenDeployments ? deploymentsSource : 'the committed data (SLX_LOCAL_DEPLOYMENTS was not set)'}`;
+
 function measure(dir) {
   let files = 0;
   let bytes = 0;
@@ -77,4 +108,4 @@ function measure(dir) {
 }
 
 const total = measure(PUBLIC);
-console.log(`client/public -> public/: ${total.files} files, ${(total.bytes / 1048576).toFixed(2)} MB${overlayNote}`);
+console.log(`client/public -> public/: ${total.files} files, ${(total.bytes / 1048576).toFixed(2)} MB${overlayNote}${deploymentsNote}`);

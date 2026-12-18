@@ -1,0 +1,57 @@
+/* The notice for a link that leaves the app (src/boot/outside-links.ts). It is on every document
+   of the app, over a page of a store app too, so each part says its own look: nothing of it is
+   left to what the page or the app draws. */
+
+#slx-outside-link-notice {
+  position: fixed;
+  z-index: 2147483647;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: min(620px, calc(100vw - 32px));
+  margin: 0;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 12px;
+  background: rgba(5, 10, 20, 0.97);
+  color: #e6edf7;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-align: left;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+#slx-outside-link-notice .slx-outside-link-text {
+  flex: none;
+}
+
+#slx-outside-link-notice .slx-outside-link-address {
+  min-width: 0;
+  overflow: hidden;
+  color: #7cc4ff;
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#slx-outside-link-notice .slx-outside-link-close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #9fb3c8;
+  font: 18px/24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+}
+
+#slx-outside-link-notice .slx-outside-link-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6edf7;
+}

@@ -1,9 +1,9 @@
 {
-  "name": "superlexicon_mobile_spa",
+  "name": "superlexicon_app",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "The SuperLexicon App Store as a mobile app: a Vite web build in a Tauri 2 shell, iOS first.",
+  "description": "The SuperLexicon App Store as a desktop app for macOS, Linux and Windows: a Vite web build in a Tauri 2 shell.",
   "scripts": {
     "dev": "npm run stage && vite",
     "build": "node scripts/check-submodules.mjs && npm run stage && vite build && node scripts/place-host-stubs.mjs",
@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "check": "npm run typecheck && npm run lint && node scripts/check-submodules.mjs",
+    "check": "npm run typecheck && npm run lint && node scripts/check-submodules.mjs && node scripts/check-shell.mjs",
     "tauri": "tauri"
   },
   "devDependencies": {

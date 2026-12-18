@@ -1,0 +1,737 @@
+/* The app's own screens of the store (src/store/store.ts, src/store/details.ts), under the SDK
+   wallet header. They keep the colours and the words of the client's storefront, in a layout for a
+   narrow screen. The header brings its own styles. Mounted nowhere since 2026-12-17 (D24), so is
+   this: it stays with the screens. */
+
+.store {
+  --st-card: rgba(20, 30, 52, 0.72);
+  --st-border: rgba(255, 255, 255, 0.09);
+  --st-text: #f8fafc;
+  --st-muted: #94a3b8;
+  --st-subtle: #64748b;
+  --st-accent: #7cc4ff;
+  --st-input: rgba(6, 11, 22, 0.78);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--st-text);
+}
+
+/* Room for the bar at the bottom. */
+main:has(.tab-bar) {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+}
+
+/* The search, the chips and the notices are hidden on the details of an app. */
+.store > [hidden] {
+  display: none;
+}
+
+/* --- the search ------------------------------------------------------------------------------- */
+
+.store-search {
+  position: relative;
+}
+
+.store-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.store-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px 0 42px;
+  border: 1px solid var(--st-border);
+  border-radius: 14px;
+  background: var(--st-input);
+  color: var(--st-text);
+  /* 16 px: a smaller field makes a browser on a phone zoom into the page. */
+  font: 400 16px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+
+.store-search-input:focus {
+  border-color: rgba(10, 132, 255, 0.6);
+}
+
+.store-search-input::placeholder {
+  color: var(--st-subtle);
+}
+
+/* --- the categories ----------------------------------------------------------------------------- */
+
+.store-chips {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 2px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.store-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--st-border);
+  border-radius: 999px;
+  background: var(--st-card);
+  color: var(--st-text);
+  font: 600 14px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip[aria-pressed='true'] {
+  background: rgba(10, 132, 255, 0.2);
+  border-color: rgba(10, 132, 255, 0.55);
+  color: var(--st-accent);
+}
+
+.chip-count {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--st-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[aria-pressed='true'] .chip-count {
+  background: rgba(10, 132, 255, 0.3);
+  color: #ffffff;
+}
+
+/* --- what a view says at its top ---------------------------------------------------------------- */
+
+.store-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.store-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.store-heading h1 {
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.store-heading p {
+  margin: 4px 0 0;
+  color: var(--st-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* --- the two featured cards ---------------------------------------------------------------------- */
+
+.store-heroes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.store-heroes::-webkit-scrollbar {
+  display: none;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 150px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  color: #ffffff;
+  text-decoration: none;
+  scroll-snap-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px rgba(2, 6, 23, 0.28);
+}
+
+.hero-lexicall {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 52%),
+    linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #312e81 100%);
+}
+
+.hero-ifrs {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(52, 211, 153, 0.38) 0%, transparent 52%),
+    linear-gradient(135deg, #062822 0%, #065f46 54%, #115e59 100%);
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-title {
+  margin-top: 3px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.hero-text {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12.5px;
+  line-height: 1.4;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.hero-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.hero-side span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-pill {
+  flex: none;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* --- the sections of Discover -------------------------------------------------------------------- */
+
+.store-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.store-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.store-section h2 {
+  margin: 0;
+  color: var(--st-text);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.store-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --- a card -------------------------------------------------------------------------------------- */
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--st-border);
+  border-radius: 16px;
+  background: var(--st-card);
+}
+
+/* An update waits on this app. */
+.app-card.has-update {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.app-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-card-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The icon of an app: an emoji on the gradient the client's storefront gives it. */
+.app-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 26px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.app-icon-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  font-size: 36px;
+}
+
+.app-icon-small {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.app-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.app-card-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* The mark of an app whose code hash the chain has pinned. */
+.app-verified {
+  flex: none;
+  color: #34d399;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.app-tag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.app-card-summary {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--st-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.app-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  margin-top: 5px;
+  color: var(--st-subtle);
+  font-size: 12px;
+}
+
+.app-card-dot {
+  color: var(--st-subtle);
+}
+
+.app-card-update {
+  color: #f59e0b;
+  font-weight: 800;
+}
+
+.app-cached {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.app-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.app-card-second {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.app-card-version {
+  color: #34d399;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.app-card-state {
+  color: var(--st-subtle);
+  font-size: 12.5px;
+}
+
+/* --- the buttons --------------------------------------------------------------------------------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 800 13px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.14s ease;
+}
+
+.pill:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.pill-get {
+  background: rgba(10, 132, 255, 0.18);
+  color: #5eb5ff;
+}
+
+.pill-open {
+  background: #0a84ff;
+  color: #ffffff;
+}
+
+.pill-update {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #f59e0b;
+}
+
+.pill-quiet {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--st-border);
+  color: var(--st-muted);
+  font-weight: 700;
+}
+
+.pill-danger {
+  background: none;
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #f87171;
+  font-weight: 700;
+}
+
+/* The one action of the details screen: the width of the screen. */
+.pill-wide {
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.pill-text {
+  min-height: 36px;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  color: var(--st-muted);
+  font: 600 13px/1.25 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* --- when there is nothing to list ---------------------------------------------------------------- */
+
+.store-empty {
+  padding: 20px 8px;
+  color: var(--st-muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.store-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.store-empty-icon {
+  font-size: 28px;
+}
+
+.store-empty-state h2 {
+  margin: 0;
+  color: var(--st-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.store-empty-state p {
+  max-width: 46ch;
+  margin: 0 0 6px;
+  color: var(--st-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.store-about {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 8px;
+}
+
+/* --- what the store says of an action -------------------------------------------------------------- */
+
+/* The message floats over the list, above the bar at the bottom: it is seen wherever the list
+   is scrolled to. In the client's storefront it is drawn in its dock, at the top of the page. */
+.store-notices {
+  position: fixed;
+  z-index: 56;
+  left: 16px;
+  right: 16px;
+  bottom: calc(70px + env(safe-area-inset-bottom));
+  max-width: 760px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.store-notices:empty {
+  display: none;
+}
+
+.store-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid var(--st-border);
+  border-left-width: 3px;
+  border-radius: 12px;
+  background: #0f1929;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
+  font-size: 13.5px;
+  line-height: 1.45;
+  pointer-events: auto;
+  animation: store-notice-in 0.22s ease-out;
+}
+
+@keyframes store-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.store-notice.is-ok {
+  border-left-color: #34d399;
+}
+
+.store-notice.is-warn {
+  border-left-color: #f59e0b;
+}
+
+.store-notice.is-info {
+  border-left-color: #38bdf8;
+}
+
+.store-notice-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.store-notice-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--st-muted);
+  font: 400 20px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+}
+
+/* --- the details of an app ------------------------------------------------------------------------ */
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.details-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--st-accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.details-card {
+  padding: 16px;
+  border: 1px solid var(--st-border);
+  border-radius: 16px;
+  background: var(--st-card);
+}
+
+.details-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.details-names {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.details-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.details-summary {
+  margin: 8px 0 0;
+  color: var(--st-muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.details-card h2 {
+  margin: 0 0 8px;
+  color: var(--st-text);
+  font-size: 15px;
+}
+
+.details-facts {
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.fact:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.fact dt {
+  flex: 0 0 88px;
+  color: var(--st-muted);
+}
+
+.fact dd {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.details-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.details-actions-second {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+

@@ -1,6 +1,7 @@
 /**
  * Names of the SDK's rpc module that its index.d.ts does not declare.
- * Checked against lexicon-client-web b5f3035 (lexicon-js-sdk 9a21c02).
+ * Checked against lexicon-client-web b5f3035 (lexicon-js-sdk 9a21c02), and again at 7af89f3
+ * (lexicon-js-sdk 616b1d5), where the app points since 2026-12-16.
  */
 declare module '@superlexicon/sdk/rpc' {
   /** A custom subnet as `SlxSubnetManager` stores it in the browser. */
@@ -51,5 +52,11 @@ declare module '@superlexicon/sdk/rpc' {
     getActiveSubnetProfile(): SubnetProfile | undefined;
     /** Makes a subnet the active one: stores the choice and names it in the page's address. */
     setActiveSubnetKey(key: string, opts?: { reload?: boolean }): SubnetProfile | null;
+    /**
+     * The discovery probe (TD-004_spec.md, F16): asks a seed node what subnets exist. Without
+     * an argument the seed is the SDK's own choice: on a page that is not `https:` a LAN
+     * validator, whatever subnet is active. The SDK wallet header calls it at every start.
+     */
+    refreshDiscoveryMetadata(seedRpcOverride?: string): Promise<SubnetProfile | null>;
   };
 }

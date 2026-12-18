@@ -1,0 +1,35 @@
+/* The store document, with the client's storefront in it (src/ui/app-bar.ts). The storefront is a
+   layout for a desktop screen, a sidebar and a grid: the column of the other pages of the app
+   (scaffold.css) is left here, and the window is used from side to side. */
+
+main:has(.app-bar) {
+  max-width: none;
+  padding: 10px 16px 20px;
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 24px;
+  margin-bottom: 8px;
+}
+
+.app-bar-link {
+  color: #7cc4ff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-bar-link:hover {
+  text-decoration: underline;
+}
+
+/* Up to 920 px wide the storefront puts its sidebar on top, as rows meant to scroll sideways (its
+   own rule). A row is wider than the window at the smallest size of the window, and the sidebar
+   would be stretched to its longest row and cut at the window's edge. Kept to the width of the
+   window, its rows scroll as the storefront meant them to. */
+#store .slx-store-side {
+  min-width: 0;
+}

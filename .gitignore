@@ -10,8 +10,8 @@ public
 .local
 *.local
 
-# Tauri: Rust build results and generated capability schemas. The generated Xcode project
-# under src-tauri/gen/apple is kept, as the Tauri template prescribes.
+# Tauri: Rust build results and generated capability schemas. There is no Xcode project under
+# src-tauri/gen/apple: the app is for desktops (D26 in TD-003_spec.md of superlexicon_docs).
 src-tauri/target
 src-tauri/gen/schemas
 

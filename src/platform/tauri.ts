@@ -2,7 +2,7 @@
  * The native shell (Tauri 2).
  *
  * The first release grants the web content no native capability beyond what the store
- * window needs (development plan §3.7). The scaffold has one command, `ping`, for the proof
+ * window needs (TD-004_spec.md). The scaffold has one command, `ping`, for the proof
  * that a call works through the isolation pattern (spike S2).
  *
  * This is the only file that talks to the shell, and it does so through `call`.

@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    superlexicon_mobile_spa_lib::run()
+    superlexicon_app_lib::run()
 }

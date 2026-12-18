@@ -15,6 +15,8 @@ export const EXEC_MODE = {
 export interface CatalogApp {
   appId: number;
   slug: string;
+  /** The slug as the chain holds it: how a record of the chain is matched to its catalog entry. */
+  slugId?: string;
   title: string;
   version: string;
   execMode: number;

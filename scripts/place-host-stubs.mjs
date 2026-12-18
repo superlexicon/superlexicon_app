@@ -4,8 +4,9 @@
  *
  * Vite keeps the folder of an input file, so the host stubs written to .generated/hosts/
  * end up in dist/.generated/hosts/. The app's routes are `/<slug>.html` and `/apps.html`
- * (development plan §3.3), so after the build they are moved to the root of dist/. The
- * pages reference their scripts by absolute address, so moving them changes nothing else.
+ * (TD-004_spec.md, the URL contract), so after the build they are moved to the root of
+ * dist/. The pages reference their scripts by absolute address, so moving them changes
+ * nothing else.
  */
 
 import fs from 'node:fs';

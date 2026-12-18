@@ -2,8 +2,8 @@
 /**
  * Write one host stub per verified app, and the apps.html alias (generated, git-ignored).
  *
- * The client's code navigates to fixed addresses (development plan §3.3). In the built app
- * every address with a file name is a real file, so no rewrite is needed:
+ * The client's code navigates to fixed addresses (TD-004_spec.md, the URL contract). In the
+ * built app every address with a file name is a real file, so no rewrite is needed:
  *
  *   apps.html        the store document: the alias the client's code uses for it
  *   <slug>.html      the host document, once per VERIFIED_HOST app of the catalog

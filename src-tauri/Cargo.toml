@@ -1,7 +1,7 @@
 [package]
-name = "superlexicon-mobile-spa"
+name = "superlexicon-app"
 version = "0.1.0"
-description = "The SuperLexicon App Store as a mobile app"
+description = "The SuperLexicon App Store as a desktop app"
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -10,7 +10,7 @@ edition = "2024"
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "superlexicon_mobile_spa_lib"
+name = "superlexicon_app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -20,7 +20,7 @@ tauri-build = { version = "2", features = ["isolation"] }
 
 [dependencies]
 # 2.13.0 is the first version with the fix for the 2026 origin-confusion advisory
-# (development plan §3.7).
+# (TD-004_spec.md).
 tauri = { version = "2.13.0", features = ["isolation"] }
 
 
