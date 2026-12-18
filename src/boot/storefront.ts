@@ -3,9 +3,9 @@
  * storefront says of its last action (TD-004_spec.md, D24).
  *
  * Read through the names the client's code puts on its own elements
- * (client/src/embedded-app-directory.js, at 7af89f3; the same file at 0ef0470). It changes them
- * as it likes, as it is the client's; when it does, these are the three places to read again.
- * Nothing here is pressed.
+ * (client/src/embedded-app-directory.js, at 7af89f3; the same file at 0ef0470 and at cfeb386).
+ * It changes them as it likes, as it is the client's; when it does, these are the three places to
+ * read again. Nothing here is pressed.
  */
 
 /**

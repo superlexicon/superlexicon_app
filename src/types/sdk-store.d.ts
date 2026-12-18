@@ -1,9 +1,9 @@
 /**
  * Names of the SDK that its index.d.ts does not declare, or declares without the member the app
  * uses. The diagnostics, the Settings screen and the store use them (TD-004). Checked at
- * lexicon-js-sdk 616b1d5 and again at e6ab97b, where the app points since 2026-12-18:
- * src/app-store.js, APP_CATEGORIES at line 98, SlxUiBundleCache at line 515,
- * SlxPersonalAppContainer at line 2064, AppStoreClient at line 993.
+ * lexicon-js-sdk 616b1d5, again at e6ab97b and again at 529aae1, where the app points since
+ * 2026-12-18; the file is the same at the last two: src/app-store.js, APP_CATEGORIES at line 98,
+ * SlxUiBundleCache at line 515, SlxPersonalAppContainer at line 2064, AppStoreClient at line 993.
  */
 export {};
 
