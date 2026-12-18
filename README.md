@@ -39,13 +39,17 @@ store (`src/store/`), made on 2026-12-16 for a phone, stay in the tree and are n
   in the wallet header or in the storefront, is answered with a notice from the app's own code:
   "This app does not open addresses outside it.", with the address (`src/boot/outside-links.ts`).
 
-On 2026-12-18, in the evening, the two submodules moved to the commits of that day (F57 of
-`TD-002_spec.md`), and the app ran again on a chain built from genesis with the new node and the new
-contracts: the same results, and one finding, F93 of `TD-004_spec.md`. The pages of the apps come on
-screen slower in the window than the day before (a median of 108 ms then, 644 to 871 ms now), and not
-in a browser. The cause is not found; nothing fails with it. A second finding of that evening,
-F95, is fixed the same day: a walk of the diagnostics that was cut short was gone on with by the
-next start of the app within 90 seconds, in a normal build too. It is not any more.
+On 2026-12-18 the two submodules moved twice: in the evening to the commits of that day (F57 of
+`TD-002_spec.md`), with the app run again on a chain built from genesis with the new node and the new
+contracts, and at night to their last commits (F58), with the local chain brought up to date by one
+new release of the Vault. The results are those of the day before. Two findings of that day are
+written down in `TD-004_spec.md`. F93: in the seven walks of the evening the pages of the apps took
+six to nine times longer to come on screen in the window (a median of 644 to 938 ms, against 108 ms
+the day before and 106 to 110 ms at night). The window of the app was covered by another window in
+those walks, as the log of the system says at every page, and the same walk is quick when the
+window is in front, at the same pins. F95 is fixed: a walk of the diagnostics that was cut short
+was gone on with by the next start of the app within 90 seconds, in a normal build too. It is not
+any more.
 
 The checks and what they showed are in `TD-003_check_list.md` and `TD-004_check_list.md`. The
 questions of 2026-12-17 are all settled (D24 to D28 of the task files); what is open belongs to
@@ -304,7 +308,8 @@ of them sends a transaction. The two that change something press GET and UPDATE,
   page of each app reads what is on screen and what the policy refused, then presses "← Store".
   The last page of the store reports one line per app (AC3 and AC8). A walk keeps its place from
   page to page of one opening of the window. When the app is started again, a walk that was cut
-  short is not gone on with.
+  short is not gone on with. Its times are those of a window in front: when another window covers
+  the app, the pages come on screen later (F93 of `TD-004_spec.md`).
 
 In the app, the store hands its report to the shell's `ping` command, which writes it to the
 shell's log (see "The desktop app" for where). The page of an app cannot: the frame that
